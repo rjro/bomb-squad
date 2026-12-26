@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <meta name="theme-color" content="#0f1318" />
+    <meta name="theme-color" content="#0d1117" />
     <title>BOMB SQUAD — 3D Cooperative Bomb Defusal</title>
   </head>
   <body>
@@ -20,7 +20,7 @@
               <div id="hud-strikes"></div>
             </div>
             <div class="hud-chip">
-              <span style="font-size: 11px; color: #93a3b5;">DEFUSED</span>
+              <span class="hud-mini-lbl">DEFUSED</span>
               <span id="hud-progress">0/5</span>
             </div>
           </div>
@@ -51,78 +51,167 @@
       </div>
     </div>
 
-    <!-- LOBBY / MISSION SELECT -->
+    <!-- LOBBY / TACTICAL BRIEFING -->
     <div id="lobby-overlay" class="overlay">
-      <div class="card">
-        <div class="brand-row">
-          <div>
-            <h1 class="brand-title">BOMB SQUAD</h1>
-            <p class="brand-sub">3D Cooperative Defusal • 10 Interactive Modules</p>
+      <div class="card briefing-card">
+        <div class="card-hazard-bar"></div>
+        <div class="card-inner">
+          <div class="brand-row">
+            <div>
+              <div class="brand-eyebrow"><span class="live-dot"></span> EOD TACTICAL BRIEFING</div>
+              <h1 class="brand-title">BOMB SQUAD</h1>
+              <p class="brand-sub">3D Cooperative Defusal • 10 Interactive Modules</p>
+            </div>
+            <div class="version-tag">MK-IV<br /><span>3D</span></div>
+          </div>
+
+          <div class="howto-strip">
+            <div class="howto-step"><span>1</span> Expert opens Manual</div>
+            <div class="howto-step"><span>2</span> Defuser inspects 3D Bomb</div>
+            <div class="howto-step"><span>3</span> Talk &amp; Defuse!</div>
+          </div>
+
+          <!-- EXPERT MANUAL SELECTOR (EN / ES + DYNAMIC QR + COPY LINK) -->
+          <div class="section-label-row">
+            <span class="section-label">Expert Defusal Manual</span>
+            <span class="section-hint">Partner device — No peeking!</span>
+          </div>
+
+          <div class="manual-panel">
+            <div class="manual-lang-tabs" role="tablist" aria-label="Manual Language">
+              <button type="button" class="lang-tab active" data-lang="en" role="tab" aria-selected="true">
+                🇺🇸 English Manual
+              </button>
+              <button type="button" class="lang-tab" data-lang="es" role="tab" aria-selected="false">
+                🇪🇸 Manual en Español
+              </button>
+            </div>
+
+            <div class="manual-body">
+              <div class="qr-frame">
+                <div id="manual-qr" class="manual-qr"></div>
+                <span id="qr-lang-badge" class="qr-badge">SCAN • EN</span>
+              </div>
+
+              <div class="manual-info">
+                <h3 id="manual-card-title">FIELD MANUAL — ENGLISH</h3>
+                <p id="manual-card-desc">Scan with your Expert's phone camera or share the LAN link below. Covers all 10 modules + edgework.</p>
+                <div class="manual-btn-row">
+                  <a id="manual-open-link" class="manual-open-btn" href="./manual.html" target="_blank" rel="noopener">
+                    OPEN MANUAL ↗
+                  </a>
+                  <button id="btn-copy-manual" type="button" class="manual-copy-btn">
+                    📋 Copy Link
+                  </button>
+                </div>
+                <a id="manual-url-text" class="manual-url" href="./manual.html" target="_blank" rel="noopener">manual.html</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- DIFFICULTY / MISSION SELECTOR -->
+          <div class="section-label-row">
+            <span class="section-label">Mission Difficulty</span>
+            <span id="selected-summary" class="section-hint">5 Modules • 5:00 • 3 Strikes</span>
+          </div>
+
+          <div class="preset-grid">
+            <button type="button" class="preset-btn tier-rookie" data-preset="training">
+              <div class="preset-top">
+                <span class="tier-badge">ROOKIE</span>
+                <span class="threat-pips" aria-label="Difficulty 1 of 4"><i></i><i class="off"></i><i class="off"></i><i class="off"></i></span>
+              </div>
+              <strong>Training</strong>
+              <p class="preset-desc">Single-face warmup</p>
+              <div class="preset-meta"><span>3 Mods</span><span>5:00</span><span>3 Strikes</span></div>
+            </button>
+
+            <button type="button" class="preset-btn tier-agent active" data-preset="standard">
+              <div class="preset-top">
+                <span class="tier-badge">FIELD AGENT</span>
+                <span class="threat-pips" aria-label="Difficulty 2 of 4"><i></i><i></i><i class="off"></i><i class="off"></i></span>
+              </div>
+              <strong>Standard</strong>
+              <p class="preset-desc">Classic front-face bomb</p>
+              <div class="preset-meta"><span>5 Mods</span><span>5:00</span><span>3 Strikes</span></div>
+            </button>
+
+            <button type="button" class="preset-btn tier-veteran" data-preset="veteran">
+              <div class="preset-top">
+                <span class="tier-badge">VETERAN</span>
+                <span class="threat-pips" aria-label="Difficulty 3 of 4"><i></i><i></i><i></i><i class="off"></i></span>
+              </div>
+              <strong>Veteran</strong>
+              <p class="preset-desc">Double-sided case</p>
+              <div class="preset-meta"><span>8 Mods</span><span>7:00</span><span>3 Strikes</span></div>
+            </button>
+
+            <button type="button" class="preset-btn tier-alpha" data-preset="full">
+              <div class="preset-top">
+                <span class="tier-badge">ALPHA SQUAD</span>
+                <span class="threat-pips" aria-label="Difficulty 4 of 4"><i></i><i></i><i></i><i></i></span>
+              </div>
+              <strong>Full Squad</strong>
+              <p class="preset-desc">All 10 unique modules</p>
+              <div class="preset-meta"><span>10 Mods</span><span>9:00</span><span>3 Strikes</span></div>
+            </button>
+
+            <button type="button" class="preset-btn tier-custom full-span" data-preset="custom">
+              <div class="preset-top">
+                <span class="tier-badge">SANDBOX</span>
+                <span class="custom-pill-hint">Pick exact modules, timer &amp; strikes ▾</span>
+              </div>
+              <strong>Custom Mission / Module Practice</strong>
+            </button>
+          </div>
+
+          <div id="custom-panel" class="hidden">
+            <div class="custom-head-row">
+              <span class="section-label" style="margin:0;">Active Modules (<span id="custom-count">10</span>)</span>
+              <div class="quick-picks">
+                <button type="button" class="tiny-btn" data-quick="all">All 10</button>
+                <button type="button" class="tiny-btn" data-quick="easy">Easy 5</button>
+                <button type="button" class="tiny-btn" data-quick="hard">Hard 5</button>
+              </div>
+            </div>
+            <div id="custom-module-grid" class="custom-grid"></div>
+            <div class="custom-sliders">
+              <label class="ctrl-field">
+                <span>Timer (min)</span>
+                <input id="custom-time" class="text-input" type="number" min="1" max="20" value="6" />
+              </label>
+              <label class="ctrl-field">
+                <span>Max Strikes</span>
+                <input id="custom-strikes" class="text-input" type="number" min="1" max="5" value="3" />
+              </label>
+            </div>
+          </div>
+
+          <!-- SEED + DEPLOY -->
+          <div class="deploy-footer">
+            <div class="seed-box">
+              <label for="seed-input">SEED</label>
+              <input id="seed-input" class="seed-input" type="text" maxlength="8" value="A7K9" />
+              <button id="btn-reroll-seed" class="seed-reroll" type="button" title="New Random Seed">↻</button>
+            </div>
+            <button id="btn-start-mission" class="primary-btn" type="button">ARM BOMB &amp; DEPLOY →</button>
           </div>
         </div>
-
-        <div class="manual-banner">
-          <div id="manual-qr" class="manual-qr"></div>
-          <div class="manual-info">
-            <h3>EXPERT DEFUSAL MANUAL</h3>
-            <p>Have your partner scan this QR or open the manual on another phone. No peeking!</p>
-            <a class="manual-open-btn" href="./manual.html" target="_blank" rel="noopener">OPEN MANUAL ↗</a>
-            <a id="manual-url-text" class="manual-url" href="./manual.html" target="_blank" rel="noopener">manual.html</a>
-          </div>
-        </div>
-
-        <div class="section-label">Select Mission</div>
-        <div class="preset-grid">
-          <button class="preset-btn" data-preset="training">
-            <strong>Training</strong>
-            <span>3 Modules • 5:00</span>
-          </button>
-          <button class="preset-btn active" data-preset="standard">
-            <strong>Standard</strong>
-            <span>5 Modules • 5:00</span>
-          </button>
-          <button class="preset-btn" data-preset="veteran">
-            <strong>Veteran</strong>
-            <span>8 Modules • 7:00</span>
-          </button>
-          <button class="preset-btn" data-preset="full">
-            <strong>Full Squad</strong>
-            <span>All 10 Modules • 9:00</span>
-          </button>
-          <button class="preset-btn full-span" data-preset="custom">
-            <strong>Custom / Practice</strong>
-            <span>Pick exact modules &amp; countdown timer</span>
-          </button>
-        </div>
-
-        <div id="custom-panel" class="hidden">
-          <div class="section-label" style="margin-top:0;">Choose Modules</div>
-          <div id="custom-module-grid" class="custom-grid"></div>
-          <div class="row-inline">
-            <label for="custom-time" style="font-size:12px; color:#93a3b5; font-weight:700;">Timer (min):</label>
-            <input id="custom-time" class="text-input" type="number" min="1" max="20" value="6" style="width:76px;" />
-          </div>
-        </div>
-
-        <div class="section-label">Mission Seed</div>
-        <div class="row-inline">
-          <input id="seed-input" class="text-input" type="text" maxlength="8" value="A7K9" />
-          <button id="btn-reroll-seed" class="secondary-btn" type="button">↻ Random</button>
-        </div>
-
-        <button id="btn-start-mission" class="primary-btn" type="button">ARM BOMB &amp; START</button>
       </div>
     </div>
 
     <!-- WIN / LOSE OVERLAY -->
     <div id="end-overlay" class="overlay hidden">
       <div class="card end-card">
-        <div id="end-badge" class="end-badge win">BOMB DEFUSED</div>
-        <h2 id="end-title">SQUAD SURVIVED!</h2>
-        <div id="end-details"></div>
-        <div class="end-actions">
-          <button id="btn-return-lobby" class="secondary-btn" type="button">Mission Menu</button>
-          <button id="btn-play-again" class="primary-btn" type="button">Next Bomb</button>
+        <div class="card-hazard-bar"></div>
+        <div class="card-inner">
+          <div id="end-badge" class="end-badge win">BOMB DEFUSED</div>
+          <h2 id="end-title">SQUAD SURVIVED!</h2>
+          <div id="end-details"></div>
+          <div class="end-actions">
+            <button id="btn-return-lobby" class="secondary-btn" type="button">Mission Menu</button>
+            <button id="btn-play-again" class="primary-btn" type="button">Next Bomb →</button>
+          </div>
         </div>
       </div>
     </div>

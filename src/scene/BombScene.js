@@ -45,6 +45,7 @@ export class BombScene {
 
     this.focusedSlot = null;
     this.shakeIntensity = 0;
+    this.autoSpin = false;
 
     // Pointer / Touch interaction state
     this.raycaster = new THREE.Raycaster();
@@ -325,6 +326,10 @@ export class BombScene {
   }
 
   render(dt, gameCtx) {
+    if (this.autoSpin && !this.focusedSlot) {
+      this.targetRotY += dt * 0.28;
+      this.targetRotX = 0.16;
+    }
     // Smooth bomb rotation interpolation
     const rotLerp = 1 - Math.exp(-11 * dt);
     this.curRotY += (this.targetRotY - this.curRotY) * rotLerp;

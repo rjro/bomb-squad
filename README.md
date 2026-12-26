@@ -28,7 +28,8 @@ npm run dev
 
 Open on your LAN:
 - **Bomb Game:** `http://<your-lan-ip>:5173/`
-- **Expert Manual:** `http://<your-lan-ip>:5173/manual.html`
+- **Expert Manual (English):** `http://<your-lan-ip>:5173/manual.html`
+- **Expert Manual (Español):** `http://<your-lan-ip>:5173/manual-es.html`
 
 ## Verify Rules & Build
 

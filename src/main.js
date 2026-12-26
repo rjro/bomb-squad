@@ -8,10 +8,31 @@ import { BombChassis } from './scene/BombChassis.js';
 import { BombScene } from './scene/BombScene.js';
 
 const PRESETS = {
-  training: { label: 'Training (3 Modules)', count: 3, timeSec: 300, maxStrikes: 3 },
-  standard: { label: 'Standard (5 Modules)', count: 5, timeSec: 300, maxStrikes: 3 },
-  veteran:  { label: 'Veteran (8 Modules)',  count: 8, timeSec: 420, maxStrikes: 3 },
-  full:     { label: 'Full Squad (All 10)',  count: 10, timeSec: 540, maxStrikes: 3 },
+  training: { label: 'Training', count: 3, timeSec: 300, maxStrikes: 3 },
+  standard: { label: 'Standard', count: 5, timeSec: 300, maxStrikes: 3 },
+  veteran:  { label: 'Veteran',  count: 8, timeSec: 420, maxStrikes: 3 },
+  full:     { label: 'Full Squad', count: 10, timeSec: 540, maxStrikes: 3 },
+};
+
+const MANUAL_META = {
+  en: {
+    file: './manual.html',
+    qrBadge: 'SCAN • EN',
+    title: 'FIELD MANUAL — ENGLISH',
+    desc: "Scan with your Expert's phone camera or share the LAN link below. Covers all 10 modules + edgework.",
+    openLabel: 'OPEN MANUAL ↗',
+    copyLabel: '📋 Copy Link',
+    copiedLabel: '✓ Copied!',
+  },
+  es: {
+    file: './manual-es.html',
+    qrBadge: 'ESCANEAR • ES',
+    title: 'MANUAL DE CAMPO — ESPAÑOL',
+    desc: 'Escanea con el celular del Experto o comparte el enlace LAN. Incluye los 10 módulos y detalles del chasis.',
+    openLabel: 'ABRIR MANUAL ↗',
+    copyLabel: '📋 Copiar Enlace',
+    copiedLabel: '✓ ¡Copiado!',
+  },
 };
 
 class BombSquadApp {
@@ -25,6 +46,7 @@ class BombSquadApp {
     this.totalModules = 0;
     this.lastSecondTick = -1;
     this.selectedPreset = 'standard';
+    this.manualLang = 'en';
     this.customSelectedIds = new Set(MODULE_CATALOG.map((m) => m.id));
     this.missionCode = randomMissionCode();
     this.currentBomb = null;
@@ -37,10 +59,26 @@ class BombSquadApp {
     this._cacheDom();
     this._initLobby();
     this._bindHud();
-    this._renderQr();
+    this._renderManualSelector();
+    this._spawnShowcaseBomb();
 
     this.lastTs = performance.now();
     requestAnimationFrame((ts) => this._loop(ts));
+  }
+
+  _spawnShowcaseBomb() {
+    const rng = createRng('SHOWCASE-MK4');
+    const ew = generateEdgework(rng);
+    const previewBomb = new BombChassis({
+      moduleIds: ['wires', 'button', 'keypad', 'simon', 'maze', 'morse', 'password', 'memory'],
+      rng,
+      edgework: ew,
+      maxStrikes: 3,
+      callbacks: {},
+    });
+    previewBomb.timerModule?.setState('05:00', 0, false);
+    this.scene.setBomb(previewBomb);
+    this.scene.autoSpin = true;
   }
 
   _cacheDom() {
@@ -59,23 +97,44 @@ class BombSquadApp {
     this.elSeedInput = document.getElementById('seed-input');
     this.elCustomGrid = document.getElementById('custom-module-grid');
     this.elCustomPanel = document.getElementById('custom-panel');
+    this.elCustomCount = document.getElementById('custom-count');
     this.elTimeInput = document.getElementById('custom-time');
+    this.elStrikesInput = document.getElementById('custom-strikes');
+    this.elSelectedSummary = document.getElementById('selected-summary');
+
+    // Manual selector DOM
     this.elManualUrl = document.getElementById('manual-url-text');
+    this.elManualOpenLink = document.getElementById('manual-open-link');
+    this.elManualTitle = document.getElementById('manual-card-title');
+    this.elManualDesc = document.getElementById('manual-card-desc');
+    this.elQrBadge = document.getElementById('qr-lang-badge');
+    this.elBtnCopyManual = document.getElementById('btn-copy-manual');
     this.elQrBox = document.getElementById('manual-qr');
   }
 
-  _renderQr() {
-    const manualUrl = new URL('./manual.html', window.location.href).href;
+  _renderManualSelector() {
+    const meta = MANUAL_META[this.manualLang] || MANUAL_META.en;
+    const manualUrl = new URL(meta.file, window.location.href).href;
+
     if (this.elManualUrl) {
       this.elManualUrl.textContent = manualUrl;
       this.elManualUrl.href = manualUrl;
     }
+    if (this.elManualOpenLink) {
+      this.elManualOpenLink.href = manualUrl;
+      this.elManualOpenLink.textContent = meta.openLabel;
+    }
+    if (this.elManualTitle) this.elManualTitle.textContent = meta.title;
+    if (this.elManualDesc) this.elManualDesc.textContent = meta.desc;
+    if (this.elQrBadge) this.elQrBadge.textContent = meta.qrBadge;
+    if (this.elBtnCopyManual) this.elBtnCopyManual.textContent = meta.copyLabel;
+
     if (this.elQrBox) {
       QRCode.toString(manualUrl, {
         type: 'svg',
         margin: 1,
-        width: 112,
-        color: { dark: '#0f141a', light: '#f4f1e6' },
+        width: 120,
+        color: { dark: '#141920', light: '#ffffff' },
       })
         .then((svg) => {
           this.elQrBox.innerHTML = svg;
@@ -84,10 +143,54 @@ class BombSquadApp {
     }
   }
 
+  _updateSummary() {
+    if (!this.elSelectedSummary) return;
+    if (this.selectedPreset === 'custom') {
+      const mins = Math.max(1, Math.min(20, parseInt(this.elTimeInput.value, 10) || 6));
+      const strikes = Math.max(1, Math.min(5, parseInt(this.elStrikesInput.value, 10) || 3));
+      this.elSelectedSummary.textContent = `${this.customSelectedIds.size} Modules • ${mins}:00 • ${strikes} Strike${strikes === 1 ? '' : 's'}`;
+    } else {
+      const p = PRESETS[this.selectedPreset] || PRESETS.standard;
+      const mins = Math.floor(p.timeSec / 60);
+      this.elSelectedSummary.textContent = `${p.count} Modules • ${mins}:00 • ${p.maxStrikes} Strikes`;
+    }
+    if (this.elCustomCount) {
+      this.elCustomCount.textContent = String(this.customSelectedIds.size);
+    }
+  }
+
   _initLobby() {
     this.elSeedInput.value = this.missionCode;
 
-    // Preset cards
+    // Language switcher tabs for Manual
+    document.querySelectorAll('.lang-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        sound.unlock();
+        sound.click();
+        this.manualLang = tab.dataset.lang;
+        document.querySelectorAll('.lang-tab').forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        this._renderManualSelector();
+      });
+    });
+
+    // Copy LAN manual link
+    this.elBtnCopyManual?.addEventListener('click', () => {
+      const meta = MANUAL_META[this.manualLang] || MANUAL_META.en;
+      const url = new URL(meta.file, window.location.href).href;
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(url).catch(() => {});
+      }
+      this.elBtnCopyManual.textContent = meta.copiedLabel;
+      setTimeout(() => {
+        this.elBtnCopyManual.textContent = meta.copyLabel;
+      }, 1500);
+    });
+
+    // Difficulty Preset cards
     document.querySelectorAll('.preset-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         sound.unlock();
@@ -96,30 +199,54 @@ class BombSquadApp {
         document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         this.elCustomPanel.classList.toggle('hidden', this.selectedPreset !== 'custom');
+        this._updateSummary();
       });
     });
 
     // Build custom module toggles
-    this.elCustomGrid.innerHTML = '';
-    MODULE_CATALOG.forEach((m) => {
-      const chip = document.createElement('button');
-      chip.type = 'button';
-      chip.className = 'mod-chip active';
-      chip.textContent = m.short;
-      chip.dataset.id = m.id;
-      chip.addEventListener('click', () => {
-        if (this.customSelectedIds.has(m.id)) {
-          if (this.customSelectedIds.size > 1) {
-            this.customSelectedIds.delete(m.id);
-            chip.classList.remove('active');
+    const renderCustomChips = () => {
+      this.elCustomGrid.innerHTML = '';
+      MODULE_CATALOG.forEach((m) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = `mod-chip ${this.customSelectedIds.has(m.id) ? 'active' : ''}`;
+        chip.textContent = m.short;
+        chip.dataset.id = m.id;
+        chip.addEventListener('click', () => {
+          if (this.customSelectedIds.has(m.id)) {
+            if (this.customSelectedIds.size > 1) {
+              this.customSelectedIds.delete(m.id);
+              chip.classList.remove('active');
+            }
+          } else {
+            this.customSelectedIds.add(m.id);
+            chip.classList.add('active');
           }
-        } else {
-          this.customSelectedIds.add(m.id);
-          chip.classList.add('active');
-        }
+          this._updateSummary();
+        });
+        this.elCustomGrid.appendChild(chip);
       });
-      this.elCustomGrid.appendChild(chip);
+      this._updateSummary();
+    };
+    renderCustomChips();
+
+    // Quick-pick helpers in Custom panel
+    document.querySelectorAll('[data-quick]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.quick;
+        if (mode === 'all') {
+          this.customSelectedIds = new Set(MODULE_CATALOG.map((m) => m.id));
+        } else if (mode === 'easy') {
+          this.customSelectedIds = new Set(['wires', 'button', 'keypad', 'simon', 'memory']);
+        } else if (mode === 'hard') {
+          this.customSelectedIds = new Set(['morse', 'complicated_wires', 'password', 'wire_sequences', 'maze']);
+        }
+        renderCustomChips();
+      });
     });
+
+    this.elTimeInput?.addEventListener('input', () => this._updateSummary());
+    this.elStrikesInput?.addEventListener('input', () => this._updateSummary());
 
     document.getElementById('btn-reroll-seed').addEventListener('click', () => {
       this.missionCode = randomMissionCode();
@@ -141,10 +268,13 @@ class BombSquadApp {
 
     document.getElementById('btn-return-lobby').addEventListener('click', () => {
       this.state = 'lobby';
+      this.scene.autoSpin = true;
       this.elEnd.classList.add('hidden');
       this.elHud.classList.add('hidden');
       this.elLobby.classList.remove('hidden');
     });
+
+    this._updateSummary();
   }
 
   _bindHud() {
@@ -172,6 +302,7 @@ class BombSquadApp {
     document.getElementById('btn-abort-mission').addEventListener('click', () => {
       this.state = 'lobby';
       this.scene.unfocus();
+      this.scene.autoSpin = true;
       this.elHud.classList.add('hidden');
       this.elLobby.classList.remove('hidden');
     });
@@ -189,6 +320,7 @@ class BombSquadApp {
     if (this.selectedPreset === 'custom') {
       moduleIds = rng.shuffle(Array.from(this.customSelectedIds));
       timeSec = Math.max(60, Math.min(1200, (parseInt(this.elTimeInput.value, 10) || 6) * 60));
+      maxStrikes = Math.max(1, Math.min(5, parseInt(this.elStrikesInput.value, 10) || 3));
     } else {
       const preset = PRESETS[this.selectedPreset] || PRESETS.standard;
       timeSec = preset.timeSec;
@@ -216,6 +348,7 @@ class BombSquadApp {
       },
     });
     this.currentBomb = bomb;
+    this.scene.autoSpin = false;
     this.scene.setBomb(bomb);
 
     this.state = 'playing';
@@ -243,7 +376,6 @@ class BombSquadApp {
     this._showToast(`✓ ${mod.title.toUpperCase()} DEFUSED`, 'success');
     this._updateHud();
 
-    // Auto-zoom back out gently after short beat
     setTimeout(() => {
       if (this.state === 'playing' && this.scene.focusedSlot?.module === mod) {
         this.scene.unfocus();
@@ -356,7 +488,6 @@ class BombSquadApp {
     this.lastTs = ts;
 
     if (this.state === 'playing') {
-      // Strikes speed up the clock slightly, just like KTANE (1.0x, 1.25x, 1.5x)
       const speed = 1 + this.strikes * 0.25;
       this.timeRemaining -= dt * speed;
 

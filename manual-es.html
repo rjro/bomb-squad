@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#161b22" />
+    <title>BOMB SQUAD — Manual de Desactivación (ES)</title>
+  </head>
+  <body>
+    <nav class="sticky-nav" aria-label="Navegación rápida de módulos">
+      <a class="nav-brand" href="#top">BOMB SQUAD</a>
+      <div class="lang-switch-nav" aria-label="Idioma">
+        <a href="./manual.html">EN</a>
+        <a href="./manual-es.html" class="active">ES</a>
+      </div>
+      <a class="nav-link" href="#mod-wires">01 Cables</a>
+      <a class="nav-link" href="#mod-button">02 Botón</a>
+      <a class="nav-link" href="#mod-keypad">03 Teclado</a>
+      <a class="nav-link" href="#mod-simon">04 Simón</a>
+      <a class="nav-link" href="#mod-memory">05 Memoria</a>
+      <a class="nav-link" href="#mod-morse">06 Morse</a>
+      <a class="nav-link" href="#mod-comp-wires">07 C. Complicados</a>
+      <a class="nav-link" href="#mod-password">08 Contraseña</a>
+      <a class="nav-link" href="#mod-wire-seq">09 Sec. Cables</a>
+      <a class="nav-link" href="#mod-maze">10 Laberinto</a>
+      <a class="nav-link" href="#appendix-edgework">Chasis</a>
+    </nav>
+
+    <main id="top" class="manual-wrap">
+      <!-- PORTADA -->
+      <header class="cover">
+        <div class="cover-hazard"></div>
+        <div class="cover-body">
+          <div class="cover-top-row">
+            <span class="classified-stamp">CONFIDENCIAL // SOLO EXPERTOS</span>
+            <span class="doc-serial">DOC-BS-10 • REV 1.0 • ESPAÑOL</span>
+          </div>
+          <h1>BOMB SQUAD<br />MANUAL DE DESACTIVACIÓN</h1>
+          <p class="cover-lead">
+            <strong>Solo para el Experto.</strong> El Artificiero (quien tiene la bomba) NO puede ver este manual.
+            Comuníquense por voz para desactivar los 10 módulos antes de que el temporizador llegue a cero.
+            <em>Nota: Las palabras impresas en la bomba (como ABORT, PARALLEL o contraseñas) aparecen en inglés y se muestran exactamente así en este manual.</em>
+          </p>
+          <div class="cover-actions">
+            <a class="btn-doc" href="./index.html">← Abrir Juego de Bomba</a>
+            <a class="btn-doc accent" href="./manual.html">🇺🇸 English Version</a>
+            <button class="btn-doc light" type="button" onclick="window.print()">🖨 Imprimir Manual</button>
+          </div>
+
+          <div class="toc-grid">
+            <a class="toc-item" href="#mod-wires"><span class="toc-num">01</span> Cables</a>
+            <a class="toc-item" href="#mod-button"><span class="toc-num">02</span> El Botón</a>
+            <a class="toc-item" href="#mod-keypad"><span class="toc-num">03</span> Teclado</a>
+            <a class="toc-item" href="#mod-simon"><span class="toc-num">04</span> Simón Dice</a>
+            <a class="toc-item" href="#mod-memory"><span class="toc-num">05</span> Memoria</a>
+            <a class="toc-item" href="#mod-morse"><span class="toc-num">06</span> Código Morse</a>
+            <a class="toc-item" href="#mod-comp-wires"><span class="toc-num">07</span> Complicados</a>
+            <a class="toc-item" href="#mod-password"><span class="toc-num">08</span> Contraseña</a>
+            <a class="toc-item" href="#mod-wire-seq"><span class="toc-num">09</span> Secuencias</a>
+            <a class="toc-item" href="#mod-maze"><span class="toc-num">10</span> Laberinto</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- MÓDULO 01: CABLES -->
+      <section id="mod-wires" class="mod-section">
+        <div class="mod-banner">
+          <div class="mod-banner-left">
+            <span class="mod-num-badge">MÓD 01</span>
+            <h2>Sobre los Cables</h2>
+          </div>
+          <div class="mod-icon-chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#f5c338" stroke-width="2.2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </div>
+        </div>
+        <div class="mod-content">
+          <p class="flavor">Corta exactamente UN cable. Los cables se numeran de ARRIBA (1.º) hacia ABAJO (último). Aplica la PRIMERA regla que se cumpla según la cantidad total de cables.</p>
+
+          <div class="intro-with-diagram">
+            <svg viewBox="0 0 110 86" aria-hidden="true">
+              <rect x="4" y="4" width="102" height="78" rx="6" fill="#1e242c" stroke="#475569" stroke-width="2"/>
+              <rect x="10" y="10" width="12" height="66" rx="2" fill="#334155"/>
+              <rect x="88" y="10" width="12" height="66" rx="2" fill="#334155"/>
+              <path d="M22 20 Q55 15 88 20" stroke="#ef4444" stroke-width="4" fill="none"/>
+              <path d="M22 36 Q55 41 88 36" stroke="#3b82f6" stroke-width="4" fill="none"/>
+              <path d="M22 52 Q55 48 88 52" stroke="#facc15" stroke-width="4" fill="none"/>
+              <path d="M22 68 Q55 72 88 68" stroke="#f8fafc" stroke-width="4" fill="none"/>
+              <text x="55" y="14" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">1.º (ARRIBA)</text>
+              <text x="55" y="80" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">ÚLTIMO (ABAJO)</text>
+            </svg>
+            <p>Pregunta al Artificiero: <strong>(1) cuántos cables hay</strong> (3 a 6), <strong>(2) el orden de colores de arriba a abajo</strong> y, si hace falta, <strong>si el último dígito del Número de Serie es IMPAR</strong>.</p>
+          </div>
+
+          <div class="rule-grid-2">
+            <div class="rule-box">
+              <h3>3 Cables</h3>
+              <ol>
+                <li>Si <strong>no hay cables rojos</strong> → <span class="act cut">corta el 2.º cable</span>.</li>
+                <li>Si no, si el <strong>último cable es blanco</strong> → <span class="act cut">corta el último cable</span>.</li>
+                <li>Si no, si hay <strong>más de un cable azul</strong> → <span class="act cut">corta el último cable azul</span>.</li>
+                <li>En caso contrario → <span class="act cut">corta el último cable</span>.</li>
+              </ol>
+            </div>
+
+            <div class="rule-box">
+              <h3>4 Cables</h3>
+              <ol>
+                <li>Si hay <strong>más de un cable rojo</strong> Y el <strong>último dígito del Serial es IMPAR</strong> → <span class="act cut">corta el último rojo</span>.</li>
+                <li>Si no, si el <strong>último cable es amarillo</strong> Y <strong>no hay rojos</strong> → <span class="act cut">corta el 1.er cable</span>.</li>
+                <li>Si no, si hay <strong>exactamente un cable azul</strong> → <span class="act cut">corta el 1.er cable</span>.</li>
+                <li>Si no, si hay <strong>más de un cable amarillo</strong> → <span class="act cut">corta el último cable</span>.</li>
+                <li>En caso contrario → <span class="act cut">corta el 2.º cable</span>.</li>
+              </ol>
+            </div>
+
+            <div class="rule-box">
+              <h3>5 Cables</h3>
+              <ol>
+                <li>Si el <strong>último cable es negro</strong> Y el <strong>último dígito del Serial es IMPAR</strong> → <span class="act cut">corta el 4.º cable</span>.</li>
+                <li>Si no, si hay <strong>exactamente un rojo</strong> Y <strong>más de un amarillo</strong> → <span class="act cut">corta el 1.er cable</span>.</li>
+                <li>Si no, si <strong>no hay cables negros</strong> → <span class="act cut">corta el 2.º cable</span>.</li>
+                <li>En caso contrario → <span class="act cut">corta el 1.er cable</span>.</li>
+              </ol>
+            </div>
+
+            <div class="rule-box">
+              <h3>6 Cables</h3>
+              <ol>
+                <li>Si <strong>no hay cables amarillos</strong> Y el <strong>último dígito del Serial es IMPAR</strong> → <span class="act cut">corta el 3.er cable</span>.</li>
+                <li>Si no, si hay <strong>exactamente un amarillo</strong> Y <strong>más de un blanco</strong> → <span class="act cut">corta el 4.º cable</span>.</li>
+                <li>Si no, si <strong>no hay cables rojos</strong> → <span class="act cut">corta el último cable</span>.</li>
+                <li>En caso contrario → <span class="act cut">corta el 4.º cable</span>.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MÓDULO 02: EL BOTÓN -->
+      <section id="mod-button" class="mod-section">
+        <div class="mod-banner">
+          <div class="mod-banner-left">
+            <span class="mod-num-badge">MÓD 02</span>
+            <h2>Sobre El Botón</h2>
+          </div>
+          <div class="mod-icon-chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#f5c338" stroke-width="2"><circle cx="10" cy="12" r="7"/><rect x="19" y="5" width="3" height="14" rx="1"/></svg>
+          </div>
+        </div>
+        <div class="mod-content">
+          <p class="flavor">Sigue estas reglas en orden estricto del 1 al 7. Aplica la PRIMERA que se cumpla.</p>
+
+          <div class="intro-with-diagram">
+            <svg viewBox="0 0 110 86" aria-hidden="true">
+              <rect x="4" y="4" width="102" height="78" rx="6" fill="#1e242c" stroke="#475569" stroke-width="2"/>
+              <circle cx="44" cy="43" r="25" fill="#dc2626" stroke="#991b1b" stroke-width="3"/>
+              <text x="44" y="46" fill="#fff" font-size="9" font-weight="bold" font-family="sans-serif" text-anchor="middle">ABORT</text>
+              <rect x="82" y="18" width="12" height="50" rx="3" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+            </svg>
+            <p>Pregunta el <strong>color del botón</strong> y el <strong>texto impreso</strong> (<code>ABORT</code>, <code>DETONATE</code>, <code>HOLD</code>, <code>PRESS</code>), además de las <strong>baterías</strong> e <strong>indicadores encendidos (LIT)</strong> <code>CAR</code> / <code>FRK</code> si aplica.</p>
+          </div>
+
+          <div class="rule-box">
+            <h3>Reglas de Acción (en orden)</h3>
+            <ol>
+              <li>Si el botón es <span class="pill blue">Azul</span> y dice <strong>ABORT</strong> → <span class="act hold">MANTENER PRESIONADO</span> y ver abajo.</li>
+              <li>Si hay <strong>más de 1 batería</strong> Y el botón dice <strong>DETONATE</strong> → <span class="act tap">TOCAR Y SOLTAR DE INMEDIATO</span>.</li>
+              <li>Si el botón es <span class="pill white">Blanco</span> Y hay indicador <strong>CAR encendido (LIT)</strong> → <span class="act hold">MANTENER PRESIONADO</span>.</li>
+              <li>Si hay <strong>más de 2 baterías</strong> Y hay indicador <strong>FRK encendido (LIT)</strong> → <span class="act tap">TOCAR Y SOLTAR DE INMEDIATO</span>.</li>
+              <li>Si el botón es <span class="pill yellow">Amarillo</span> → <span class="act hold">MANTENER PRESIONADO</span>.</li>
+              <li>Si el botón es <span class="pill red">Rojo</span> y dice <strong>HOLD</strong> → <span class="act tap">TOCAR Y SOLTAR DE INMEDIATO</span>.</li>
+              <li>Si no aplica ninguna anterior → <span class="act hold">MANTENER PRESIONADO</span>.</li>
+            </ol>
+          </div>
+
+          <div class="rule-box danger">
+            <h3>Cómo Soltar un Botón Mantenido</h3>
+            <p style="margin:0 0 8px; font-size:13px;">Mantén presionado hasta que se encienda la barra de color a la derecha, y suelta cuando el temporizador muestre el dígito indicado en <strong>CUALQUIER posición</strong>:</p>
+            <ul>
+              <li><span class="pill blue">Barra Azul</span> → Suelta cuando el reloj tenga un <strong>4</strong> en cualquier posición.</li>
+              <li><span class="pill white">Barra Blanca</span> → Suelta cuando el reloj tenga un <strong>1</strong> en cualquier posición.</li>
+              <li><span class="pill yellow">Barra Amarilla</span> → Suelta cuando el reloj tenga un <strong>5</strong> en cualquier posición.</li>
+              <li><span class="pill red">Cualquier otro color</span> → Suelta cuando el reloj tenga un <strong>1</strong> en cualquier posición.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- MÓDULO 03: TECLADO DE SÍMBOLOS -->
+      <section id="mod-keypad" class="mod-section">
+        <div class="mod-banner">
+          <div class="mod-banner-left">
+            <span class="mod-num-badge">MÓD 03</span>
+            <h2>Sobre el Teclado de Símbolos</h2>
+          </div>
+          <div class="mod-icon-chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#f5c338" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </div>
+        </div>
+        <div class="mod-content">
+          <p class="flavor">Solo UNA columna contiene los 4 símbolos que aparecen en el teclado. Presiona las 4 teclas en orden de <strong>ARRIBA hacia ABAJO</strong> según esa columna.</p>
+          <div id="manual-keypad" class="keypad-grid"></div>
+        </div>
+      </section>
+
+      <!-- MÓDULO 04: SIMÓN DICE -->
+      <section id="mod-simon" class="mod-section">
+        <div class="mod-banner">
+          <div class="mod-banner-left">
+            <span class="mod-num-badge">MÓD 04</span>
+            <h2>Sobre Simón Dice</h2>
+          </div>
+          <div class="mod-icon-chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#f5c338" stroke-width="2"><polygon points="12,2 22,12 12,22 2,12"/></svg>
+          </div>
+        </div>
+        <div class="mod-content">
+          <p class="flavor">Traduce cada color que parpadea al color que debes presionar usando la tabla según si el Número de Serie tiene vocal y la cantidad actual de Fallos (Strikes).</p>
+
+          <h3 style="font-size:13.5px; margin:10px 0 6px;">Si el Número de Serie CONTIENE una vocal (A, E, I, O, U):</h3>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Parpadea →</th>
+                  <th><span class="pill red">Rojo</span></th>
+                  <th><span class="pill blue">Azul</span></th>
+                  <th><span class="pill green">Verde</span></th>
+                  <th><span class="pill yellow">Amarillo</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>0 Fallos</strong></td><td>Azul</td><td>Rojo</td><td>Amarillo</td><td>Verde</td></tr>
+                <tr><td><strong>1 Fallo</strong></td><td>Amarillo</td><td>Verde</td><td>Azul</td><td>Rojo</td></tr>
+                <tr><td><strong>2+ Fallos</strong></td><td>Verde</td><td>Rojo</td><td>Amarillo</td><td>Azul</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="font-size:13.5px; margin:14px 0 6px;">Si el Número de Serie NO contiene vocal:</h3>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Parpadea →</th>
+                  <th><span class="pill red">Rojo</span></th>
+                  <th><span class="pill blue">Azul</span></th>
+                  <th><span class="pill green">Verde</span></th>
+                  <th><span class="pill yellow">Amarillo</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>0 Fallos</strong></td><td>Azul</td><td>Amarillo</td><td>Verde</td><td>Rojo</td></tr>
+                <tr><td><strong>1 Fallo</strong></td><td>Rojo</td><td>Azul</td><td>Amarillo</td><td>Verde</td></tr>
+                <tr><td><strong>2+ Fallos</strong></td><td>Amarillo</td><td>Verde</td><td>Azul</td><td>Rojo</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- MÓDULO 05: MEMORIA -->
+      <section id="mod-memory" class="mod-section">
+        <div class="mod-banner">
+          <div class="mod-banner-left">
+            <span class="mod-num-badge">MÓD 05</span>
+            <h2>Sobre la Memoria</h2>
+          </div>
+          <div class="mod-icon-chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#f5c338" stroke-width="2"><rect x="3" y="4" width="18" height="8" rx="1"/><path d="M5 17h2M10 17h2M15 17h2M19 17h2"/></svg>
+          </div>
+        </div>
+        <div class="mod-content">
+          <p class="flavor">Completa 5 etapas. Anota tanto la <strong>posición (1–4 de izquierda a derecha)</strong> como el <strong>número (etiqueta)</strong> que presionaste en cada etapa. Un error reinicia a la Etapa 1.</p>
+
+          <div class="helper-bar">
+            <strong>Bloc de notas:</strong>
+            <input class="mem-note" placeholder="E1 pos/num" style="width:86px;" />
+            <input class="mem-note" placeholder="E2 pos/num" style="width:86px;" />
+            <input class="mem-note" placeholder="E3 pos/num" style="width:86px;" />
+            <input class="mem-note" placeholder="E4 pos/num" style="width:86px;" />
+            <button id="mem-reset" type="button" class="reset-btn">Borrar</button>
+          </div>
+
+          <div class="rule-grid-2">
+            <div class="rule-box">
+              <h3>Etapa 1</h3>
+              <ul>
+                <li>Pantalla <strong>1</strong> → presiona <strong>2.ª posición</strong>.</li>
+                <li>Pantalla <strong>2</strong> → presiona <strong>2.ª posición</strong>.</li>
+                <li>Pantalla <strong>3</strong> → presiona <strong>3.ª posición</strong>.</li>
+                <li>Pantalla <strong>4</strong> → presiona <strong>4.ª posición</strong>.</li>
+              </ul>
+            </div>
+
+            <div class="rule-box">
+              <h3>Etapa 2</h3>
+              <ul>
+                <li>Pantalla <strong>1</strong> → presiona botón con etiqueta <strong>"4"</strong>.</li>
+                <li>Pantalla <strong>2</strong> → presiona la <strong>misma posición</strong> que en Etapa 1.</li>
+                <li>Pantalla <strong>3</strong> → presiona <strong>1.ª posición</strong>.</li>
+                <li>Pantalla <strong>4</strong> → presiona la <strong>misma posición</strong> que en Etapa 1.</li>
+              </ul>
+            </div>
+
+            <div class="rule-box">
+              <h3>Etapa 3</h3>
+              <ul>
+                <li>Pantalla <strong>1</strong> → presiona la <strong>misma etiqueta</strong> que en Etapa 2.</li>
+                <li>Pantalla <strong>2</strong> → presiona la <strong>misma etiqueta</strong> que en Etapa 1.</li>
+                <li>Pantalla <strong>3</strong> → presiona <strong>3.ª posición</strong>.</li>
+                <li>Pantalla <strong>4</strong> → presiona botón con etiqueta <strong>"4"</strong>.</li>
+              </ul>
+            </div>
+
+            <div class="rule-box">
+              <h3>Etapa 4</h3>
+              <ul>
+                <li>Pantalla <strong>1</strong> → presiona la <strong>misma posición</strong> que en Etapa 1.</li>
+                <li>Pantalla <strong>2</strong> → presiona <strong>1.ª posición</strong>.</li>
+                <li>Pantalla <strong>3</strong> → presiona la <strong>misma posición</strong> que en Etapa 2.</li>
+                <li>Pantalla <strong>4</strong> → presiona la <strong>misma posición</strong> que en Etapa 2.</li>
+              </ul>
+            </div>
+
+            <div class="rule-box" style="grid-column: 1 / -1;">
+              <h3>Etapa 5</h3>
+              <ul>
+                <li>Pantalla <strong>1</strong> → presiona la <strong>misma etiqueta</strong> que en Etapa 1.</li>
+                <li>Pantalla <strong>2</strong> → presiona la <strong>misma etiqueta</strong> que en Etapa 2.</li>
+                <li>Pantalla <strong>3</strong> → presiona la <strong>misma etiqueta</strong> que en Etapa 4.</li>
+                <li>Pantalla <strong>4</strong> → presiona la <strong>misma etiqueta</strong> que en Etapa 3.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MÓDULO 06: CÓDIGO MORSE -->
+      <section id="mod-morse" class="mod-section">
+        <div class="mod-banner">
+          <div class="mod-banner-left">
+            <span class="mod-num-badge">MÓD 06</span>
+            <h2>Sobre el Código Morse</h2>
+          </div>
+          <div class="mod-icon-chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#f5c338" stroke-width="2.4"><circle cx="6" cy="12" r="2" fill="#f5c338"/><line x1="11" y1="12" x2="20" y2="12"/></svg>
+          </div>
+        </div>
+        <div class="mod-content">
+          <p class="flavor">Decodifica la luz ámbar intermitente en una de las 16 palabras clave (en inglés), sintoniza la frecuencia correspondiente en la radio y presiona <strong>TX</strong>. Una pausa larga indica el fin de la palabra.</p>
+
+          <h3 style="font-size:13px; margin:6px 0 4px;">Alfabeto Morse Internacional (• corto / — largo)</h3>
+          <div id="manual-morse-alpha" class="morse-alpha-grid"></div>
+
+          <h3 style="font-size:13px; margin:12px 0 6px;">Frecuencias de Respuesta</h3>
+          <div id="manual-morse-words" class="morse-words-grid"></div>
+        </div>
+      </section>
+
+      <!-- MÓDULO 07: CABLES COMPLICADOS -->
+      <section id="mod-comp-wires" class="mod-section">
+        <div class="mod-banner">
+          <div class="mod-banner-left">
+            <span class="mod-num-badge">MÓD 07</span>
+            <h2>Sobre Cables Complicados</h2>
+          </div>
+          <div class="mod-icon-chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#f5c338" stroke-width="2"><path d="M6 4v16M12 4v16M18 4v16"/><circle cx="6" cy="4" r="1.5" fill="#f5c338"/></svg>
+          </div>
+        </div>
+        <div class="mod-content">
+          <p class="flavor">Revisa el color de cada cable vertical, si tiene estrella ★ abajo y si su LED superior está encendido. Busca su fila exacta en la tabla.</p>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Color del Cable</th>
+                  <th>★ Estrella</th>
+                  <th>LED Superior</th>
+                  <th style="text-align:left;">Instrucción</th>
+                </tr>
+              </thead>
+              <tbody id="manual-comp-wires-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- MÓDULO 08: CONTRASEÑAS -->
+      <section id="mod-password" class="mod-section">
+        <div class="mod-banner">
+          <div class="mod-banner-left">
+            <span class="mod-num-badge">MÓD 08</span>
+            <h2>Sobre las Contraseñas</h2>
+          </div>
+          <div class="mod-icon-chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#f5c338" stroke-width="2"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="3" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+        <div class="mod-content">
+          <p class="flavor">Cada uno de los 5 diales rota entre 6 letras. Solo UNA palabra de la lista (en inglés) se puede formar. Márcala y presiona <strong>SUBMIT</strong>.</p>
+
+          <div class="helper-bar">
+            <strong>Filtro rápido (usa . para letras desconocidas):</strong>
+            <input id="pw-filter" type="text" maxlength="5" placeholder="ej. A..U." style="width:110px; text-transform:uppercase;" />
+            <button id="pw-clear" type="button" class="reset-btn">Borrar</button>
+            <span id="pw-match-count" style="font-weight:800; color:#15803d;"></span>
+          </div>
+
+          <div id="manual-passwords" class="password-grid"></div>
+        </div>
+      </section>
+
+      <!-- MÓDULO 09: SECUENCIAS DE CABLES -->
+      <section id="mod-wire-seq" class="mod-section">
+        <div class="mod-banner">
+          <div class="mod-banner-left">
+            <span class="mod-num-badge">MÓD 09</span>
+            <h2>Sobre Secuencias de Cables</h2>
+          </div>
+          <div class="mod-icon-chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#f5c338" stroke-width="2"><path d="M4 6l16 6M4 12l16-6M4 18h16"/></svg>
+          </div>
+        </div>
+        <div class="mod-content">
+          <p class="flavor">Hay 4 paneles consecutivos. Lleva la cuenta acumulada de CADA cable Rojo, Azul y Negro a través de todos los paneles (¡incluso los que NO cortes!). Corta todos los cables requeridos antes de avanzar con ▼.</p>
+
+          <div class="helper-bar">
+            <strong>Toca para contar apariciones:</strong>
+            <button id="tally-red" type="button" style="background:#d62828;">ROJO: 0</button>
+            <button id="tally-blue" type="button" style="background:#1d6fe8;">AZUL: 0</button>
+            <button id="tally-black" type="button" style="background:#1f242b;">NEGRO: 0</button>
+            <button id="tally-reset" type="button" class="reset-btn">Reiniciar</button>
+          </div>
+
+          <div id="manual-wire-seq" class="seq-tables"></div>
+        </div>
+      </section>
+
+      <!-- MÓDULO 10: LABERINTOS -->
+      <section id="mod-maze" class="mod-section">
+        <div class="mod-banner">
+          <div class="mod-banner-left">
+            <span class="mod-num-badge">MÓD 10</span>
+            <h2>Sobre los Laberintos</h2>
+          </div>
+          <div class="mod-icon-chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#f5c338" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 10h8v5h6M14 3v7"/></svg>
+          </div>
+        </div>
+        <div class="mod-content">
+          <p class="flavor">Ubica los dos <strong>círculos verdes</strong> en la cuadrícula 6×6 para identificar el laberinto activo. Guía el <strong>punto blanco</strong> hasta el <strong>triángulo rojo</strong> sin chocar contra paredes invisibles.</p>
+          <div id="manual-mazes" class="maze-gallery"></div>
+        </div>
+      </section>
+
+      <!-- APÉNDICE: CHASIS Y DETALLES EXTERNOS -->
+      <section id="appendix-edgework" class="mod-section">
+        <div class="mod-banner">
+          <div class="mod-banner-left">
+            <span class="mod-num-badge">APÉNDICE</span>
+            <h2>Detalles Externos de la Bomba (Chasis)</h2>
+          </div>
+          <div class="mod-icon-chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#f5c338" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>
+          </div>
+        </div>
+        <div class="mod-content">
+          <p class="flavor">Gira la bomba en 3D o usa los botones de vista rápida en la parte inferior de la pantalla para revisar todos los bordes.</p>
+
+          <div class="edge-grid">
+            <div class="edge-card">
+              <div class="edge-card-head"><span>🏷</span><h3>Número de Serie (Borde Superior)</h3></div>
+              <p>Código de 6 caracteres en la etiqueta roja y crema. Verifica si contiene <strong>vocal (A, E, I, O, U)</strong> y si su <strong>último dígito es PAR o IMPAR</strong>.</p>
+              <div class="edge-visual"><span style="color:#f5c338;">SERIAL #</span><strong>B7K4M9</strong></div>
+            </div>
+
+            <div class="edge-card">
+              <div class="edge-card-head"><span>🔋</span><h3>Baterías (Borde Derecho)</h3></div>
+              <p>Cuenta <strong>baterías individuales</strong>, no soportes. Un bloque <code>2x AA</code> cuenta como <strong>2 baterías</strong>; una pila <code>1x D</code> cuenta como <strong>1 batería</strong>.</p>
+              <div class="edge-visual"><span style="color:#f5c338;">2x AA = 2</span><span style="color:#cbd5e1;">1x D = 1</span></div>
+            </div>
+
+            <div class="edge-card">
+              <div class="edge-card-head"><span>💡</span><h3>Indicadores (Borde Superior)</h3></div>
+              <p>Etiquetas de 3 letras (<code>CAR</code>, <code>FRK</code>, <code>SIG</code>, etc.) junto a un LED. Solo cuenta como <strong>ENCENDIDO (LIT)</strong> si su LED brilla en blanco y dice <code>LIT</code>.</p>
+              <div class="edge-visual"><span>⚪ <strong>CAR</strong> (LIT)</span><span style="color:#64748b;">⚫ FRK (OFF)</span></div>
+            </div>
+
+            <div class="edge-card">
+              <div class="edge-card-head"><span>🔌</span><h3>Placas de Puertos (Borde Inferior)</h3></div>
+              <p>Conectores etiquetados en la parte inferior. Presta especial atención al puerto ancho magenta <strong>PARALLEL</strong>.</p>
+              <div class="edge-visual"><span style="background:#c4459c; padding:2px 6px; border-radius:4px; font-weight:800;">PARALLEL</span><span style="color:#94a3b8;">SERIAL • RJ-45 • RCA</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="manual-footer">MANUAL DE CAMPO BOMB SQUAD // REV 1.0 // MANTÉN LA CALMA Y SIGUE HABLANDO</footer>
+    </main>
+
+    <script type="module" src="/src/manual.js"></script>
+  </body>
+</html>
