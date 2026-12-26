@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f1318" />
+    <title>BOMB SQUAD — 3D Cooperative Bomb Defusal</title>
+  </head>
+  <body>
+    <canvas id="game-canvas"></canvas>
+    <div id="strike-flash" class="hidden"></div>
+
+    <!-- ACTIVE GAME HUD -->
+    <div id="hud" class="hidden">
+      <div>
+        <div class="hud-top">
+          <div class="hud-group">
+            <div class="hud-chip">
+              <span id="hud-timer">05:00</span>
+              <div id="hud-strikes"></div>
+            </div>
+            <div class="hud-chip">
+              <span style="font-size: 11px; color: #93a3b5;">DEFUSED</span>
+              <span id="hud-progress">0/5</span>
+            </div>
+          </div>
+          <div class="hud-group">
+            <button id="btn-mute" class="icon-btn" title="Toggle Sound">🔊</button>
+            <button id="btn-abort-mission" class="icon-btn" title="Mission Menu">☰</button>
+          </div>
+        </div>
+        <div style="display:flex; justify-content:center;">
+          <div id="toast-banner" class="toast-banner hidden"></div>
+        </div>
+      </div>
+
+      <div class="hud-bottom">
+        <div id="focus-pill" class="hidden">
+          <span id="focus-title">MODULE</span>
+          <button id="btn-zoom-out">← BACK TO BOMB</button>
+        </div>
+
+        <div id="view-nav-bar">
+          <button class="nav-pill accent" data-view="flip">↻ Flip</button>
+          <button class="nav-pill" data-view="front">Front</button>
+          <button class="nav-pill" data-view="back">Back</button>
+          <button class="nav-pill" data-view="top">Serial / LEDs</button>
+          <button class="nav-pill" data-view="right">Batteries</button>
+          <button class="nav-pill" data-view="bottom">Ports</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOBBY / MISSION SELECT -->
+    <div id="lobby-overlay" class="overlay">
+      <div class="card">
+        <div class="brand-row">
+          <div>
+            <h1 class="brand-title">BOMB SQUAD</h1>
+            <p class="brand-sub">3D Cooperative Defusal • 10 Interactive Modules</p>
+          </div>
+        </div>
+
+        <div class="manual-banner">
+          <div id="manual-qr" class="manual-qr"></div>
+          <div class="manual-info">
+            <h3>EXPERT DEFUSAL MANUAL</h3>
+            <p>Have your partner scan this QR or open the manual on another phone. No peeking!</p>
+            <a class="manual-open-btn" href="./manual.html" target="_blank" rel="noopener">OPEN MANUAL ↗</a>
+            <a id="manual-url-text" class="manual-url" href="./manual.html" target="_blank" rel="noopener">manual.html</a>
+          </div>
+        </div>
+
+        <div class="section-label">Select Mission</div>
+        <div class="preset-grid">
+          <button class="preset-btn" data-preset="training">
+            <strong>Training</strong>
+            <span>3 Modules • 5:00</span>
+          </button>
+          <button class="preset-btn active" data-preset="standard">
+            <strong>Standard</strong>
+            <span>5 Modules • 5:00</span>
+          </button>
+          <button class="preset-btn" data-preset="veteran">
+            <strong>Veteran</strong>
+            <span>8 Modules • 7:00</span>
+          </button>
+          <button class="preset-btn" data-preset="full">
+            <strong>Full Squad</strong>
+            <span>All 10 Modules • 9:00</span>
+          </button>
+          <button class="preset-btn full-span" data-preset="custom">
+            <strong>Custom / Practice</strong>
+            <span>Pick exact modules &amp; countdown timer</span>
+          </button>
+        </div>
+
+        <div id="custom-panel" class="hidden">
+          <div class="section-label" style="margin-top:0;">Choose Modules</div>
+          <div id="custom-module-grid" class="custom-grid"></div>
+          <div class="row-inline">
+            <label for="custom-time" style="font-size:12px; color:#93a3b5; font-weight:700;">Timer (min):</label>
+            <input id="custom-time" class="text-input" type="number" min="1" max="20" value="6" style="width:76px;" />
+          </div>
+        </div>
+
+        <div class="section-label">Mission Seed</div>
+        <div class="row-inline">
+          <input id="seed-input" class="text-input" type="text" maxlength="8" value="A7K9" />
+          <button id="btn-reroll-seed" class="secondary-btn" type="button">↻ Random</button>
+        </div>
+
+        <button id="btn-start-mission" class="primary-btn" type="button">ARM BOMB &amp; START</button>
+      </div>
+    </div>
+
+    <!-- WIN / LOSE OVERLAY -->
+    <div id="end-overlay" class="overlay hidden">
+      <div class="card end-card">
+        <div id="end-badge" class="end-badge win">BOMB DEFUSED</div>
+        <h2 id="end-title">SQUAD SURVIVED!</h2>
+        <div id="end-details"></div>
+        <div class="end-actions">
+          <button id="btn-return-lobby" class="secondary-btn" type="button">Mission Menu</button>
+          <button id="btn-play-again" class="primary-btn" type="button">Next Bomb</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

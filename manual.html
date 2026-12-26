@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#171c23" />
+    <title>BOMB SQUAD — Expert Defusal Manual (Rev. 1.0)</title>
+  </head>
+  <body>
+    <nav class="sticky-nav" aria-label="Module Quick Navigation">
+      <a class="nav-brand" href="#top">BOMB SQUAD</a>
+      <a class="nav-link" href="#mod-wires">1. Wires</a>
+      <a class="nav-link" href="#mod-button">2. Button</a>
+      <a class="nav-link" href="#mod-keypad">3. Keypad</a>
+      <a class="nav-link" href="#mod-simon">4. Simon</a>
+      <a class="nav-link" href="#mod-memory">5. Memory</a>
+      <a class="nav-link" href="#mod-morse">6. Morse</a>
+      <a class="nav-link" href="#mod-comp-wires">7. Comp. Wires</a>
+      <a class="nav-link" href="#mod-password">8. Password</a>
+      <a class="nav-link" href="#mod-wire-seq">9. Wire Seq.</a>
+      <a class="nav-link" href="#mod-maze">10. Maze</a>
+      <a class="nav-link" href="#appendix-edgework">Edgework</a>
+    </nav>
+
+    <main id="top" class="manual-wrap">
+      <!-- COVER -->
+      <header class="cover">
+        <div class="classified-stamp">CLASSIFIED // FIELD MANUAL REV 1.0</div>
+        <h1>BOMB SQUAD — DEFUSAL MANUAL</h1>
+        <p>
+          <strong>For the Expert only.</strong> The Defuser must NOT look at this manual.
+          Guide your partner through all 10 modules using voice communication before the timer hits zero!
+        </p>
+        <div class="cover-actions">
+          <a class="btn-outline" href="./index.html">← Launch Bomb Game</a>
+          <button class="btn-outline light" type="button" onclick="window.print()">🖨 Print Manual</button>
+        </div>
+      </header>
+
+      <!-- MODULE 1: WIRES -->
+      <section id="mod-wires" class="mod-section">
+        <div class="mod-header">
+          <h2>On the Subject of Wires</h2>
+          <span class="mod-num">MODULE 01</span>
+        </div>
+        <p class="flavor">Wires are the lifeblood of electronics! Wait, no — electricity is the lifeblood. Wires are more like the arteries. Cut exactly ONE wire.</p>
+        <p style="font-size:13px; margin:0 0 10px;">Wire positions are ordered from <strong>top (1st)</strong> to <strong>bottom (last)</strong>. Follow the FIRST matching rule for the total wire count:</p>
+
+        <div class="rule-box">
+          <h3>3 Wires</h3>
+          <ol>
+            <li>If there are <strong>no red wires</strong>, cut the <strong>2nd wire</strong>.</li>
+            <li>Otherwise, if the <strong>last wire is white</strong>, cut the <strong>last wire</strong>.</li>
+            <li>Otherwise, if there is <strong>more than one blue wire</strong>, cut the <strong>last blue wire</strong>.</li>
+            <li>Otherwise, cut the <strong>last wire</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="rule-box">
+          <h3>4 Wires</h3>
+          <ol>
+            <li>If there is <strong>more than one red wire</strong> AND the <strong>last digit of the serial number is odd</strong>, cut the <strong>last red wire</strong>.</li>
+            <li>Otherwise, if the <strong>last wire is yellow</strong> AND there are <strong>no red wires</strong>, cut the <strong>1st wire</strong>.</li>
+            <li>Otherwise, if there is <strong>exactly one blue wire</strong>, cut the <strong>1st wire</strong>.</li>
+            <li>Otherwise, if there is <strong>more than one yellow wire</strong>, cut the <strong>last wire</strong>.</li>
+            <li>Otherwise, cut the <strong>2nd wire</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="rule-box">
+          <h3>5 Wires</h3>
+          <ol>
+            <li>If the <strong>last wire is black</strong> AND the <strong>last digit of the serial number is odd</strong>, cut the <strong>4th wire</strong>.</li>
+            <li>Otherwise, if there is <strong>exactly one red wire</strong> AND <strong>more than one yellow wire</strong>, cut the <strong>1st wire</strong>.</li>
+            <li>Otherwise, if there are <strong>no black wires</strong>, cut the <strong>2nd wire</strong>.</li>
+            <li>Otherwise, cut the <strong>1st wire</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="rule-box">
+          <h3>6 Wires</h3>
+          <ol>
+            <li>If there are <strong>no yellow wires</strong> AND the <strong>last digit of the serial number is odd</strong>, cut the <strong>3rd wire</strong>.</li>
+            <li>Otherwise, if there is <strong>exactly one yellow wire</strong> AND <strong>more than one white wire</strong>, cut the <strong>4th wire</strong>.</li>
+            <li>Otherwise, if there are <strong>no red wires</strong>, cut the <strong>last wire</strong>.</li>
+            <li>Otherwise, cut the <strong>4th wire</strong>.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- MODULE 2: THE BUTTON -->
+      <section id="mod-button" class="mod-section">
+        <div class="mod-header">
+          <h2>On the Subject of The Button</h2>
+          <span class="mod-num">MODULE 02</span>
+        </div>
+        <p class="flavor">A big shiny button practically begs to be pushed. Follow these rules in exact order — apply the FIRST rule that matches:</p>
+
+        <div class="rule-box">
+          <h3>Action Rules</h3>
+          <ol>
+            <li>If the button is <span class="pill blue">Blue</span> and says <strong>ABORT</strong> → <strong>Hold the button</strong> and refer to "Releasing a Held Button".</li>
+            <li>If there is <strong>more than 1 battery</strong> on the bomb and the button says <strong>DETONATE</strong> → <strong>Tap &amp; immediately release</strong>.</li>
+            <li>If the button is <span class="pill white">White</span> and there is a <strong>lit indicator labeled CAR</strong> → <strong>Hold the button</strong>.</li>
+            <li>If there are <strong>more than 2 batteries</strong> and a <strong>lit indicator labeled FRK</strong> → <strong>Tap &amp; immediately release</strong>.</li>
+            <li>If the button is <span class="pill yellow">Yellow</span> → <strong>Hold the button</strong>.</li>
+            <li>If the button is <span class="pill red">Red</span> and says <strong>HOLD</strong> → <strong>Tap &amp; immediately release</strong>.</li>
+            <li>If none of the above apply → <strong>Hold the button</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="rule-box" style="border-left-color: #c42b23;">
+          <h3>Releasing a Held Button</h3>
+          <p style="margin:0 0 6px; font-size:13px;">Keep holding until the colored strip on the right lights up, then release when the countdown timer displays the matching digit in <strong>any position</strong>:</p>
+          <ul>
+            <li><span class="pill blue">Blue Strip</span> → Release when timer has a <strong>4</strong> in any position.</li>
+            <li><span class="pill white">White Strip</span> → Release when timer has a <strong>1</strong> in any position.</li>
+            <li><span class="pill yellow">Yellow Strip</span> → Release when timer has a <strong>5</strong> in any position.</li>
+            <li><span class="pill red">Any Other Color</span> → Release when timer has a <strong>1</strong> in any position.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- MODULE 3: KEYPAD SYMBOLS -->
+      <section id="mod-keypad" class="mod-section">
+        <div class="mod-header">
+          <h2>On the Subject of Keypads</h2>
+          <span class="mod-num">MODULE 03</span>
+        </div>
+        <p class="flavor">Four engraved symbols — only ONE column below contains all four symbols shown on the keypad. Press the four keys in order from <strong>TOP to BOTTOM</strong> of that column.</p>
+        <div id="manual-keypad" class="keypad-grid"></div>
+      </section>
+
+      <!-- MODULE 4: SIMON SAYS -->
+      <section id="mod-simon" class="mod-section">
+        <div class="mod-header">
+          <h2>On the Subject of Simon Says</h2>
+          <span class="mod-num">MODULE 04</span>
+        </div>
+        <p class="flavor">Watch the flashing diamond lights. For each flash, translate the flashed color to the button you must press using the table matching the bomb's Serial Number and current Strikes.</p>
+
+        <h3 style="font-size:14px; margin:12px 0 6px;">If the Serial Number CONTAINS a Vowel (A, E, I, O, U):</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Flashed Color →</th>
+              <th><span class="pill red">Red</span></th>
+              <th><span class="pill blue">Blue</span></th>
+              <th><span class="pill green">Green</span></th>
+              <th><span class="pill yellow">Yellow</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>0 Strikes</strong></td><td>Blue</td><td>Red</td><td>Yellow</td><td>Green</td></tr>
+            <tr><td><strong>1 Strike</strong></td><td>Yellow</td><td>Green</td><td>Blue</td><td>Red</td></tr>
+            <tr><td><strong>2+ Strikes</strong></td><td>Green</td><td>Red</td><td>Yellow</td><td>Blue</td></tr>
+          </tbody>
+        </table>
+
+        <h3 style="font-size:14px; margin:14px 0 6px;">If the Serial Number has NO Vowel:</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Flashed Color →</th>
+              <th><span class="pill red">Red</span></th>
+              <th><span class="pill blue">Blue</span></th>
+              <th><span class="pill green">Green</span></th>
+              <th><span class="pill yellow">Yellow</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>0 Strikes</strong></td><td>Blue</td><td>Yellow</td><td>Green</td><td>Red</td></tr>
+            <tr><td><strong>1 Strike</strong></td><td>Red</td><td>Blue</td><td>Yellow</td><td>Green</td></tr>
+            <tr><td><strong>2+ Strikes</strong></td><td>Yellow</td><td>Green</td><td>Blue</td><td>Red</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- MODULE 5: MEMORY -->
+      <section id="mod-memory" class="mod-section">
+        <div class="mod-header">
+          <h2>On the Subject of Memory</h2>
+          <span class="mod-num">MODULE 05</span>
+        </div>
+        <p class="flavor">Complete 5 stages by pressing the correct numbered key. Note both the <strong>position (1–4 left-to-right)</strong> and the <strong>label</strong> you pressed at each stage! A mistake resets to Stage 1.</p>
+
+        <div class="helper-bar">
+          <strong>Scratchpad:</strong>
+          <input class="mem-note" placeholder="S1 pos/lbl" style="width:74px; padding:4px; border-radius:4px; border:1px solid #aaa;" />
+          <input class="mem-note" placeholder="S2 pos/lbl" style="width:74px; padding:4px; border-radius:4px; border:1px solid #aaa;" />
+          <input class="mem-note" placeholder="S3 pos/lbl" style="width:74px; padding:4px; border-radius:4px; border:1px solid #aaa;" />
+          <input class="mem-note" placeholder="S4 pos/lbl" style="width:74px; padding:4px; border-radius:4px; border:1px solid #aaa;" />
+          <button id="mem-reset" type="button" class="reset-btn">Clear</button>
+        </div>
+
+        <div class="rule-box">
+          <h3>Stage 1</h3>
+          <ul>
+            <li>Display is <strong>1</strong> → press button in <strong>2nd position</strong>.</li>
+            <li>Display is <strong>2</strong> → press button in <strong>2nd position</strong>.</li>
+            <li>Display is <strong>3</strong> → press button in <strong>3rd position</strong>.</li>
+            <li>Display is <strong>4</strong> → press button in <strong>4th position</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="rule-box">
+          <h3>Stage 2</h3>
+          <ul>
+            <li>Display is <strong>1</strong> → press button labeled <strong>"4"</strong>.</li>
+            <li>Display is <strong>2</strong> → press button in the <strong>same position</strong> as Stage 1.</li>
+            <li>Display is <strong>3</strong> → press button in <strong>1st position</strong>.</li>
+            <li>Display is <strong>4</strong> → press button in the <strong>same position</strong> as Stage 1.</li>
+          </ul>
+        </div>
+
+        <div class="rule-box">
+          <h3>Stage 3</h3>
+          <ul>
+            <li>Display is <strong>1</strong> → press button with the <strong>same label</strong> as Stage 2.</li>
+            <li>Display is <strong>2</strong> → press button with the <strong>same label</strong> as Stage 1.</li>
+            <li>Display is <strong>3</strong> → press button in <strong>3rd position</strong>.</li>
+            <li>Display is <strong>4</strong> → press button labeled <strong>"4"</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="rule-box">
+          <h3>Stage 4</h3>
+          <ul>
+            <li>Display is <strong>1</strong> → press button in the <strong>same position</strong> as Stage 1.</li>
+            <li>Display is <strong>2</strong> → press button in <strong>1st position</strong>.</li>
+            <li>Display is <strong>3</strong> → press button in the <strong>same position</strong> as Stage 2.</li>
+            <li>Display is <strong>4</strong> → press button in the <strong>same position</strong> as Stage 2.</li>
+          </ul>
+        </div>
+
+        <div class="rule-box">
+          <h3>Stage 5</h3>
+          <ul>
+            <li>Display is <strong>1</strong> → press button with the <strong>same label</strong> as Stage 1.</li>
+            <li>Display is <strong>2</strong> → press button with the <strong>same label</strong> as Stage 2.</li>
+            <li>Display is <strong>3</strong> → press button with the <strong>same label</strong> as Stage 4.</li>
+            <li>Display is <strong>4</strong> → press button with the <strong>same label</strong> as Stage 3.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- MODULE 6: MORSE CODE -->
+      <section id="mod-morse" class="mod-section">
+        <div class="mod-header">
+          <h2>On the Subject of Morse Code</h2>
+          <span class="mod-num">MODULE 06</span>
+        </div>
+        <p class="flavor">Decode the flashing amber signal lamp into one of the 16 words below, tune the radio to its matching frequency, and press <strong>TX</strong>. There is a long dark pause before the word repeats.</p>
+
+        <h3 style="font-size:13px; margin:8px 0 4px;">International Morse Code (• = short, — = long)</h3>
+        <div id="manual-morse-alpha" class="morse-alpha-grid"></div>
+
+        <h3 style="font-size:13px; margin:12px 0 6px;">Response Frequencies</h3>
+        <div id="manual-morse-words" class="morse-words-grid"></div>
+      </section>
+
+      <!-- MODULE 7: COMPLICATED WIRES -->
+      <section id="mod-comp-wires" class="mod-section">
+        <div class="mod-header">
+          <h2>On the Subject of Complicated Wires</h2>
+          <span class="mod-num">MODULE 07</span>
+        </div>
+        <p class="flavor">Inspect each vertical wire's color(s), top LED, and bottom ★ star. Look up its exact row below to decide whether to cut it.</p>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Wire Color</th>
+              <th>★ Star</th>
+              <th>Top LED</th>
+              <th>Instruction</th>
+            </tr>
+          </thead>
+          <tbody id="manual-comp-wires-body"></tbody>
+        </table>
+      </section>
+
+      <!-- MODULE 8: PASSWORD -->
+      <section id="mod-password" class="mod-section">
+        <div class="mod-header">
+          <h2>On the Subject of Passwords</h2>
+          <span class="mod-num">MODULE 08</span>
+        </div>
+        <p class="flavor">Each of the 5 dials cycles through 6 letters. Exactly ONE word from the 35-word list below can be spelled. Dial it in and press <strong>SUBMIT</strong>.</p>
+
+        <div class="helper-bar">
+          <strong>Quick Filter (optional, use . for unknown):</strong>
+          <input id="pw-filter" type="text" maxlength="5" placeholder="e.g. A..U." style="width:110px; padding:5px 8px; border-radius:6px; border:1px solid #999; font-family:monospace; font-weight:800; text-transform:uppercase;" />
+        </div>
+
+        <div id="manual-passwords" class="password-grid"></div>
+      </section>
+
+      <!-- MODULE 9: WIRE SEQUENCES -->
+      <section id="mod-wire-seq" class="mod-section">
+        <div class="mod-header">
+          <h2>On the Subject of Wire Sequences</h2>
+          <span class="mod-num">MODULE 09</span>
+        </div>
+        <p class="flavor">There are 4 panels. Count every Red, Blue, and Black wire cumulatively across ALL panels (even wires you don't cut!). Cut a wire only if its destination letter (A, B, or C) appears in the matching occurrence row. Cut all required wires on a panel before advancing ▼.</p>
+
+        <div class="helper-bar">
+          <strong>Tap to Count Occurrences:</strong>
+          <button id="tally-red" type="button" style="background:#d62828;">RED: 0</button>
+          <button id="tally-blue" type="button" style="background:#1d6fe8;">BLUE: 0</button>
+          <button id="tally-black" type="button" style="background:#1f242b;">BLACK: 0</button>
+          <button id="tally-reset" type="button" class="reset-btn">Reset</button>
+        </div>
+
+        <div id="manual-wire-seq" class="seq-tables"></div>
+      </section>
+
+      <!-- MODULE 10: MAZE -->
+      <section id="mod-maze" class="mod-section">
+        <div class="mod-header">
+          <h2>On the Subject of Mazes</h2>
+          <span class="mod-num">MODULE 10</span>
+        </div>
+        <p class="flavor">Match the two <strong>green circular markers</strong> on the 6×6 grid to find the active maze below. Guide the <strong>white dot</strong> to the <strong>red triangle</strong> using the arrow buttons without hitting any invisible walls!</p>
+        <div id="manual-mazes" class="maze-gallery"></div>
+      </section>
+
+      <!-- APPENDIX: EDGEWORK -->
+      <section id="appendix-edgework" class="mod-section">
+        <div class="mod-header">
+          <h2>Appendix: Bomb Edgework</h2>
+          <span class="mod-num">REFERENCE</span>
+        </div>
+        <p class="flavor">Rotate the 3D bomb (or tap the quick-view buttons at the bottom of the screen) to inspect the casing edges.</p>
+
+        <div class="edge-grid">
+          <div class="edge-card">
+            <h3>🏷 Serial Number (Top Edge)</h3>
+            <p>A 6-character code on a red-and-cream hazard label (e.g. <code>B7K4M9</code>). Check whether it contains a <strong>vowel (A, E, I, O, U)</strong> and whether its <strong>last digit is odd or even</strong>.</p>
+          </div>
+          <div class="edge-card">
+            <h3>🔋 Batteries (Right Edge)</h3>
+            <p>Count <strong>individual batteries</strong>, not holders! A <code>2x AA</code> tray counts as <strong>2 batteries</strong>; a chunky <code>1x D</code> cell counts as <strong>1 battery</strong>.</p>
+          </div>
+          <div class="edge-card">
+            <h3>💡 Indicators (Top Edge)</h3>
+            <p>3-letter tags (like <code>CAR</code>, <code>FRK</code>, <code>SIG</code>, <code>BOB</code>) next to a round LED. An indicator is <strong>LIT</strong> only when its LED is glowing bright white and marked <code>LIT</code>.</p>
+          </div>
+          <div class="edge-card">
+            <h3>🔌 Port Plates (Bottom Edge)</h3>
+            <p>Labeled metal connector plates along the bottom edge. Look specifically for the wide magenta <strong>PARALLEL</strong> port (others include SERIAL, RJ-45, DVI-D, PS/2, RCA).</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/manual.js"></script>
+  </body>
+</html>
